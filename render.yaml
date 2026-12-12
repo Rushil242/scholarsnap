@@ -1,0 +1,23 @@
+# Render Blueprint: one free web service running the 4-agent Bureau.
+# Secrets (AGENT_SEED, OPENROUTER_API_KEY, MS_*) are entered in the Render dashboard, never committed.
+services:
+  - type: web
+    name: scholarsnap
+    runtime: docker
+    plan: free
+    region: singapore
+    envVars:
+      - key: AGENT_NAME
+        value: scholarsnap
+      - key: AGENT_MAILBOX
+        value: "true"
+      - key: MULTI_AGENT
+        value: "true"
+      - key: AGENT_SEED
+        sync: false
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: MS_PROJECT_ID
+        sync: false
+      - key: MS_INGEST_KEY
+        sync: false

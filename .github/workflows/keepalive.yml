@@ -1,0 +1,12 @@
+# Render's free plan sleeps after 15 idle minutes; a sleeping agent can't poll its mailbox.
+# This pings the service every 10 minutes so ScholarSnap stays reachable in ASI:One.
+name: keep-alive
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - run: curl -s -o /dev/null -w "%{http_code}\n" --max-time 60 "${{ vars.SERVICE_URL || 'https://scholarsnap.onrender.com' }}/" || true

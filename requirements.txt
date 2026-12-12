@@ -1,0 +1,8 @@
+uagents>=0.26.1
+uagents-core>=0.4.12
+openai>=1.50.0
+python-dotenv>=1.0.0
+httpx>=0.27
+selectolax>=0.3.27
+pypdf>=5.0
+pytest>=8.0
