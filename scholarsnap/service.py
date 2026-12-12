@@ -80,7 +80,8 @@ class ScholarSnap:
         today = today or date.today()
         tools = {"verifier": verifier or self.verifier, "drafter": drafter}
         sess = self.session(sender)
-        text = (text or "").strip()
+        # ASI:One prefixes messages with "@agent1q..." / "@handle"; drop leading mentions.
+        text = _MENTION.sub("", (text or "").strip()).strip()
         if selection is None:
             selection = _selection_from_text(text)
 
@@ -252,6 +253,9 @@ class ScholarSnap:
         if kind == "email":
             return Reply(render.email_markdown(s, sess.profile), status="completed")
         return Reply(render.checklist_markdown(s, sess.profile, today), status="completed")
+
+
+_MENTION = re.compile(r"^(?:@[\w.\-]+[\s,:]*)+")
 
 
 def _truthy(v: Any) -> bool:

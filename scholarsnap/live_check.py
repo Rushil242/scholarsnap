@@ -49,6 +49,8 @@ async def _page(client: httpx.AsyncClient, url: str) -> str:
         task = asyncio.ensure_future(_fetch(client, url))
         _INFLIGHT[url] = task
         task.add_done_callback(lambda _t, u=url: _INFLIGHT.pop(u, None))
+        # Mark a failed fetch as handled even if every waiter already timed out.
+        task.add_done_callback(lambda t: t.cancelled() or t.exception())
     return await asyncio.shield(task)
 
 

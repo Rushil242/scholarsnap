@@ -138,7 +138,7 @@ class FetchAgentSmokeTests(unittest.TestCase):
     def test_missing_profile_asks_follow_up(self) -> None:
         os.environ["SCHOLARSNAP_DISABLE_LLM"] = "1"
         reply = asyncio.run(
-            agent.handle_user_query("I need a scholarship", sender="agent1qask", track_usage=False)
+            agent.handle_user_query("BTech 2nd year in Karnataka", sender="agent1qask", track_usage=False)
         )
         self.assertIn("status: needs_input", reply)
 

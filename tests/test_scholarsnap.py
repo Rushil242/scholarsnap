@@ -374,3 +374,20 @@ def test_cards_validate_against_official_schema(service):
     for card in r.cards + welcome.cards:
         content = create_card_content(card)
         assert extract_card(content) is not None  # round-trips through the validator
+
+
+def test_asi_one_mention_prefix_is_ignored_for_commands():
+    import asyncio
+    from datetime import date
+    from scholarsnap.service import ScholarSnap
+    from scholarsnap.catalog import Catalog
+    c = Catalog(); c.load()
+    async def nov(recs): return {}
+    svc = ScholarSnap(c, verifier=nov, llm_budget_s=0)
+    at = "@agent1qg4d63qxr6ahvgfmfwf06z0aw8s440z6n76w3lzdcavygrr9rs6usfh0v23 "
+    r = asyncio.run(svc.handle("u", at + "BTech 2nd year in Karnataka, SC girl, family income 2 lakh", today=date(2026, 12, 12)))
+    assert r.status == "completed"
+    r2 = asyncio.run(svc.handle("u", at + "checklist 1", today=date(2026, 12, 12)))
+    assert "- [ ]" in r2.text
+    r3 = asyncio.run(svc.handle("u", "@scholarsnap hi", today=date(2026, 12, 12)))
+    assert r3.status == "welcome"
